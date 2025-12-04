@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual de Criação e Configuração da Chave SSH</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <section>
+      <header class="cab">
+        <h1 class="cab__titulo-h1">Manual de Criação e Validação de Chave SSH no GitHub</h1>
+        <p class="cab__subtt">Como criar uma chave SSH, adicioná-la ao GitHub e validar a conexão.</p>
+      </header>
+
+      <hr />
+
+      <h2 class="cab__titulo-h2">Objetivo</h2>
+      <p>Este manual explica como criar uma chave SSH local, adicioná-la ao GitHub e validar a conexão para autenticação segura entre o Git local e o repositório remoto.</p>
+
+      <hr />
+
+      <h2 class="cab__titulo-h2">Passo a Passo</h2>
+      <h3 class="cab__titulo-h3">1. Verificar se já existe uma chave SSH</h3>
+      <p>Antes de criar uma nova, verifique se já há uma existente:</p>
+      <pre><code>
+        dir %USERPROFILE%\.ssh
+      </code></pre>
+      <p>Ou no Linux:</p>
+      <pre><code>
+        ls -la ~/.ssh
+      </code></pre>
+      <p>Procure por arquivos chamados `id_rsa`, `id_ed25519` e suas versões `.pub`.</p>
+
+      <h3 class="cab__titulo-h3">2. Criar uma nova chave SSH</h3>
+      <pre><code type="bash">
+        ssh-keygen -t ed25519 -C "seu.email@exemplo.com"
+      </code></pre>
+      <ul class="lista-estilizada">
+        <li class="lista-estilizada__item"><code><strong>-t ed25519</strong></code>: usa o algoritmo moderno e seguro Ed25519</li>
+        <li class="lista-estilizada__item"><code><strong>-C</strong></code>: adiciona um rótulo (comentário) com seu e-mail</li>
+        <li class="lista-estilizada__item">Substitua <code>seu.email@exemplo.com</code> pelo seu e-mail real</li>
+      </ul>
+      <blockquote>
+        Durante a criação, o terminal pedirá:<br>
+        - O local para salvar a chave (pressione <code>Enter</code> para usar o padrão `C:\Users\usuario\.ssh\id_ed25519` no Windows)<br>
+        - Uma <code>passphrase</code> opcional (pode deixar em branco)
+      </blockquote>
+
+      <h3 class="cab__titulo-h3">3. Localização da chave gerada</h3>
+      <p>Após a criação, dois arquivos são gerados:</p>
+      <ul class="lista-estilizada">
+        <li class="lista-estilizada__item"><code><strong>id_ed25519</strong></code>: chave privada (não compartilhe)</li>
+        <li class="lista-estilizada__item"><code><strong>id_ed25519.pub</strong></code>: chave pública (esta será adicionada ao GitHub)</li>
+      </ul>
+      <p>Para visualizar a chave pública:</p>
+      <pre><code>
+        type %USERPROFILE%\.ssh\id_ed25519.pub
+      </code></pre>
+      <p>Ou para Linux:</p>
+      <pre><code>
+        cat ~/.ssh/id_ed25519.pub
+      </code></pre>
+      <p>Copie todo o conteúdo exibido.</p>
+
+      <h3 class="cab__titulo-h3">4. Adicionar a chave ao GitHub</h3>
+      <ol class="lista-estilizada-num" type="1">
+        <li class="lista-estilizada-num__item">Acesse [GitHub &#8594; Settings &#8594; SSH and GPG Keys] <a href="https://github.com/settings/keys" target="_blank"><strong>aqui.</strong></a></li>
+        <li class="lista-estilizada-num__item">Clique em <strong>New SSH key</strong></li>
+        <img class="imagem" src="./img/github-settings-keys.png" alt="Tela de Configurações de Chaves SSH no GitHub"/>
+        <li class="lista-estilizada-num__item">Dê um título descritivo (ex: “Notebook Pessoal”)</li>
+        <li class="lista-estilizada-num__item">Cole o conteúdo da chave pública (`id_ed25519.pub`)</li>
+        <li class="lista-estilizada-num__item">Clique em <strong>Add SSH key</strong></li>
+      </ol>
+
+      <h3 class="cab__titulo-h3">5. Testar a conexão SSH</h3>
+      <p>Para confirmar que tudo está funcionando:</p>
+      <pre><code>
+          ssh -T git@github.com
+        </code></pre>
+        <p>Saída esperada:</p>
+        <pre><code>
+            Hi usuario! You've successfully authenticated, but GitHub does not provide shell access.
+        </code></pre>
+        <blockquote>
+            Se aparecer algo como “Permission denied (publickey)”, reveja a configuração.
+        </blockquote>
+      
+      <h3 class="cab__titulo-h3">6. Adicionar o agente SSH (opcional)</h3>
+      <p>Caso tenha definido uma passphrase, é útil adicionar a chave ao agente SSH para não precisar digitá-la toda vez:</p>
+      <pre><code>
+        eval "$(ssh-agent -s)"
+        ssh-add ~/.ssh/id_ed25519
+      </code></pre>
+      <p>O <strong>agente SSH</strong> guarda temporariamente suas chaves privadas na memória, para que você não precise digitar a senha (passphrase) toda vez que fizer uma conexão SSH.</p>
+
+      <hr />
+
+      <h2 class="cab__titulo-h2">Resultado Final</h2>
+      <p>A autenticação via SSH foi configurada com sucesso. Agora o Git local pode enviar e receber alterações do GitHub sem precisar de login manual.</p>
+
+      <hr />
+      
+      <h2 class="cab__titulo-h2">Dicas Úteis</h2>
+      <ul class="lista-estilizada">
+        <li class="lista-estilizada__item">Evite criar várias chaves SSH diferentes para o mesmo computador — use a mesma em todos os repositórios da sua conta GitHub.</li>
+        <li class="lista-estilizada__item">Caso troque de máquina, basta criar a chave pública novamente e valida-la para o GitHub, exclua a chave antiga (opcional).</li>
+        <li class="lista-estilizada__item">Sempre mantenha a chave privada protegida.</li>
+      </ul>
+
+      <hr />
+
+      <h2 class="cab__titulo-h2">Resumo Visual</h2>
+      <img class="imagem" src="./img/mapa-mental.png" alt="Mapa Mental do Processo de Criação e Validação da Chave SSH" />
+
+      <div class="retorna">
+        <a class="retorna__link" href="../../index.html">&#8592; Voltar ao Índice dos Manuais</a>
+      </div>
+
+      <footer class="rodape">
+        <p>© 2025 — Manual Técnico criado por Renata Hollanda</p>
+      </footer>
+    </section>
+  </body>
+</html>

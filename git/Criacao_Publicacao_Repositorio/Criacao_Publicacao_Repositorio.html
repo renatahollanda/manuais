@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Criação de Repositório e Publicação de Projeto</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+    <section>
+        <header class="cab">
+            <h1 class="cab__titulo-h1">Manual de Criação de Repositório e Publicação de Projeto</h1>
+            <p class="cab__subtt">Procedimentos para criar um repositório e publicar um projeto local no GitHub via Git.</p>
+        </header>
+
+        <hr>
+
+        <h2 class="cab__titulo-h2">Objetivo</h2>
+        <p>Este manual tem como objetivo orientar sobre a criação de um novo repositório no GitHub diretamente pelo Git, além de complementar o processo de publicação do projeto local.</p>
+
+        <hr>
+
+        <h2 class="cab__titulo-h2">Pré-requisitos</h2>
+        <p>Antes de iniciar, verifique se você possue:</p>
+        <ul class="lista-estilizada">
+           <li class="lista-estilizada__item"><a href="https://git-scm.com/">Git</a> instalado em seu computador.</li> 
+           <li class="lista-estilizada__item">Conta ativa no GitHub.</li> 
+           <li class="lista-estilizada__item">(Opcional) GitHub CLI (gh) instalado - para criação direta via terminal.</li> 
+        </ul>
+
+        <hr>
+
+        <h2 class="cab__titulo-h2">Passo a Passo</h2>
+        <h3 class="cab__titulo-h3">1. Configurar o Usuário Git</h3>
+        <p>Caso ainda não tenha configurado seu nome e e-mail no Git, execute os comandos abaixo no terminal:</p>
+        <pre><code>
+          git config --global user.name "Seu Nome"
+          git config --global user.email "seu.email@example.com"
+        </code></pre>
+        <blockquote>
+            Lembre-se de substituir "Seu Nome" e "seu.email@example.com" pelos seus dados reais.
+        </blockquote>
+
+        <h3 class="cab__titulo-h3">2. Criar a Pasta do Projeto</h3>
+        <p>Crie uma nova pasta para o projeto e acesse-a:</p>
+        <pre><code>
+          mkdir nome-do-projeto
+          cd nome-do-projeto
+        </code></pre>
+        <blockquote>
+            Caso já exista a pasta do projeto, basta navegar até ela usando o comando <code>cd</code>.
+        </blockquote>
+
+        <h3 class="cab__titulo-h3">3. Inicializar o Repositório Local</h3>
+        <p>Inicialize um novo repositório Git dentro da pasta:</p>
+        <pre><code>
+          git init
+        </code></pre>
+
+        <h3 class="cab__titulo-h3">4. Criar um Arquivo Inicial</h3>
+        <p><strong>Caso tenha criado a pasta do projeto agora</strong>, crie também um arquivo inicial para o projeto como um README.md ou um arquivo principal do seu código.</p>
+        <pre><code>
+          echo "Nome do Projeto" > README.md
+        </code></pre>
+
+        <h3 class="cab__titulo-h3">5. Adicionar e Comitar os Arquivos</h3>
+        <p>Adicione os arquivos ao stage (área de preparação) e registre o primeiro commit:</p>
+        <pre><code>
+          git add .
+          git commit -m "Upload inicial do projeto"
+        </code></pre>
+        
+        <hr>
+
+        <h2 class="cab__titulo-h2">Opção 1: Criar o Repositório Diretamente pelo Terminal (com GitHub CLI)</h2>
+        <p>Se possuir o GitHub CLI instalado e autenticado, execute o comando abaixo para criar e publicar o repositório:</p>
+        <pre><code>
+          gh repo create nome-do-repositorio --public --source=. --remote=origin --push
+        </code></pre>
+        <h3 class="cab__titulo-h3">Descrição dos Parâmetros:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parâmetro</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>--public</code></td>
+                    <td>Cria o repositório como público (use <code>--private</code> se desejar privado)</td>
+                </tr>
+                <tr>
+                    <td><code>--source=.</code></td>
+                    <td>Utiliza o diretório atual como origem</td>
+                </tr>
+                <tr>
+                    <td><code>--remote=origin</code></td>
+                    <td>Define o nome do repositório remoto como “origin”</td>
+                </tr>
+                <tr>
+                    <td><code>--push</code></td>
+                    <td>Envia o commit inicial automaticamente</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2 class="cab__titulo-h2">Opção 2: Criar o Repositório Manualmente pelo Site do GitHub</h2>
+        <p>Caso não utilize o GitHub CLI, siga os passos abaixo:</p>
+        <ol class="lista-estilizada-num">
+            <li class="lista-estilizada-num__item">Acesse o site do <a href="https://github.com">GitHub</a></li>
+            <li class="lista-estilizada-num__item">Clique em <strong>New repository</strong></li>
+            <li class="lista-estilizada-num__item">Informe o nome do repositório</li>
+            <li class="lista-estilizada-num__item">Não selecione a opção de criar README (para evitar conflito com o repositório local)</li>
+            <li class="lista-estilizada-num__item">Clique em <strong>Create repository</strong></li>
+        </ol>
+        <p>Após criá-lo, copie a URL HTTPS ou SSH do repositório e, no terminal, execute:</p>
+        <pre><code>
+          git remote add origin git@github.com:seuusuario/nome-do-repositorio.git
+        </code></pre>
+        <p>Em seguida, envie o conteúdo local para o repositório remoto:</p>
+        <pre><code>
+          git push -u origin main
+        </code></pre>
+        <blockquote>
+            Caso o branch principal seja <code>master</code>, substitua <code>main</code> por <code>master</code>.
+        </blockquote>
+        
+        <hr>
+
+        <h3 class="cab__titulo-h3">6. Verificar o Repositório Remoto</h3>
+        <p>Para confirmar se o repositório remoto foi vinculado corretamente, utilize o comando:</p>
+        <pre><code>
+          git remote -v
+        </code></pre>
+        <p>O terminal deve exibir a URL do repositório hospedado no GitHub.</p>
+
+        <hr>
+
+        <h2 class="cab__titulo-h2">Resultado Final</h2>
+        <p>Após seguir todos os passos, o repositório local estará criado - caso não tenha sido criado anteriormente - e sincronizado com o GitHub, disponível para futuras atualizações e compartilhamento.</p>
+
+        <hr>
+
+        <h2 class="cab__titulo-h2">Dica</h2>
+        <p>Para projetos futuros, você pode automatizar o processo de criação e envio inicial com um script que execute todas as etapas acima.</p>
+
+        <hr>
+        
+        <h2 class="cab__titulo-h2">Resumo visual</h2>
+        <img class="imagem" src="./img/mapa-mental.png" alt="Mapa mental do processo de criação e publicação de repositório Git">
+        
+        <hr>
+
+        <div class="retorno">
+            <a class="retorna__link" href="../../index.html">&#8592; Voltar ao Índice dos Manuais</a>
+        </div>
+    </section>
+</body>
+</html>
