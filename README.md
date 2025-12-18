@@ -4,6 +4,8 @@ Bem-vindo(a) ao repositório **Manuais**, uma coleção organizada de guias e tu
 
 O objetivo deste projeto é **centralizar o conhecimento** sobre vários tópicos envolvendo a àrea de Tecnologia da Informação em um único lugar, de forma acessível, clara e estruturada por tema.
 
+![Tela inicial](assets/img/tela-inicial.png)
+
 ---
 
 ## Estrutura de Pastas
